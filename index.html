@@ -98,6 +98,71 @@
 
   footer { border-top: 1px solid var(--border); padding: 28px 20px; text-align: center; font-family: 'Barlow Condensed', sans-serif; font-size: 13px; letter-spacing: 2px; text-transform: uppercase; color: var(--muted); }
   footer a { color: var(--accent); text-decoration: none; }
+
+  /* ═══ LEVELS + LOGGING (added) ═══ */
+  :root { color-scheme: dark; }
+  button { font: inherit; color: inherit; }
+  a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .sticky-bar { position: sticky; top: 0; z-index: 200; background: var(--bg); }
+  .sticky-bar .prog-nav { position: static; }
+  .level-bar { padding: 12px 18px 10px; border-bottom: 1px solid var(--border); }
+  .levels { max-width: 660px; margin: 0 auto; display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+  .lvl { display: flex; align-items: center; justify-content: center; gap: 8px; padding: 9px 6px 8px; background: var(--card); border: 1px solid var(--border2); border-radius: 4px; cursor: pointer; font-family: 'Barlow Condensed', sans-serif; font-size: 15px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: var(--muted2); transition: border-color .15s, color .15s, background .15s; }
+  .lvl:hover { border-color: var(--accent-border); color: var(--white); }
+  .lvl[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: #000; }
+  .bars { display: inline-flex; gap: 2px; align-items: flex-end; height: 12px; }
+  .bars i { display: block; width: 4px; background: var(--border2); }
+  .bars i:nth-child(1) { height: 5px; } .bars i:nth-child(2) { height: 8px; } .bars i:nth-child(3) { height: 12px; }
+  .bars i.on { background: var(--accent); }
+  .lvl[aria-pressed="true"] .bars i { background: rgba(0,0,0,0.25); }
+  .lvl[aria-pressed="true"] .bars i.on { background: #000; }
+  .hero-pill.goal { border-color: var(--accent-border); color: var(--accent); }
+
+  .placement { display: grid; gap: 4px; }
+  .place { display: grid; grid-template-columns: 128px 1fr; gap: 12px; align-items: baseline; text-align: left; background: transparent; border: 0; border-bottom: 1px dashed var(--border); padding: 10px 0; cursor: pointer; font-size: 15px; color: var(--muted2); line-height: 1.5; }
+  .place:last-child { border-bottom: 0; }
+  .place b { display: flex; align-items: center; gap: 8px; font-family: 'Barlow Condensed', sans-serif; font-size: 18px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: var(--white); }
+  .place em { font-style: normal; color: var(--light); }
+  .place.current b { color: var(--accent); }
+
+  .day-toggle { width: 100%; border: 0; border-bottom: 1px solid var(--border); text-align: left; }
+  .day-count { font-family: 'Barlow Condensed', sans-serif; font-size: 14px; font-weight: 700; letter-spacing: 1px; color: var(--light); white-space: nowrap; }
+  .day-count.done { color: var(--accent); }
+
+  .ex-log { padding-left: 32px; margin-top: 12px; display: grid; gap: 8px; }
+  .log-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+  .log-key { font-family: 'Barlow Condensed', sans-serif; font-size: 12px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--light); }
+  .log-hint { font-size: 12px; color: var(--light); }
+  .set-row { display: flex; flex-wrap: wrap; gap: 8px; }
+  .set { display: grid; gap: 4px; justify-items: center; }
+  .set label { font-family: 'Barlow Condensed', sans-serif; font-size: 12px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: var(--light); }
+  .set input { width: 52px; height: 44px; background: var(--bg); border: 1px solid var(--border2); border-radius: 4px; color: var(--white); text-align: center; font-family: 'Barlow Condensed', sans-serif; font-size: 22px; font-weight: 700; -webkit-appearance: none; }
+  .set input::placeholder { color: #8c8c8c; font-weight: 600; }
+  .set input.filled { border-color: var(--accent); background: var(--accent-dim); }
+
+  .others { margin: 10px 0 0 32px; }
+  .others summary { cursor: pointer; list-style: none; font-family: 'Barlow Condensed', sans-serif; font-size: 13px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: var(--light); }
+  .others summary::-webkit-details-marker { display: none; }
+  .others summary::before { content: '+ '; color: var(--accent); }
+  .others[open] summary::before { content: '– '; }
+  .alt { display: grid; grid-template-columns: 96px 1fr; gap: 10px; margin-top: 6px; font-size: 14px; align-items: baseline; }
+  .alt-lvl { font-family: 'Barlow Condensed', sans-serif; font-size: 14px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: var(--muted2); }
+  .alt-what { color: var(--muted2); min-width: 0; }
+  .alt-what span { font-family: 'Barlow Condensed', sans-serif; font-weight: 700; color: var(--accent); white-space: nowrap; margin-left: 4px; }
+
+  .day-notes { width: 100%; min-height: 44px; margin-top: 16px; background: var(--bg); border: 1px solid var(--border2); border-radius: 4px; color: var(--white); font-family: 'Barlow', sans-serif; font-size: 15px; padding: 10px 12px; resize: vertical; }
+  .day-notes::placeholder { color: #8c8c8c; }
+
+  .clear-btn { margin-top: 16px; background: transparent; border: 1px solid var(--border2); border-radius: 3px; padding: 8px 14px; cursor: pointer; font-family: 'Barlow Condensed', sans-serif; font-size: 13px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--muted2); }
+  .clear-btn:hover { border-color: var(--accent-border); color: var(--white); }
+  .clear-btn.armed { background: #c0392b; border-color: #c0392b; color: var(--white); }
+
+  @media (max-width: 380px) {
+    .lvl { font-size: 13px; letter-spacing: 1px; gap: 6px; }
+    .place { grid-template-columns: 112px 1fr; }
+    .ex-log, .others { padding-left: 0; margin-left: 0; }
+  }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
 </style>
 </head>
 <body>
@@ -112,27 +177,36 @@
       <span class="line1">PMI Toes</span>
       <span class="line2">TO BAR.</span>
     </div>
-    <p class="hero-desc">A <strong>4-week</strong> programme to build the strength, coordination, and lat engagement needed for toes to bar. Three sessions per week — under 20 minutes each. Tap any underlined movement for a video demo.</p>
+    <p class="hero-desc" id="hero-desc"></p>
     <div class="hero-pills">
       <span class="hero-pill accent">4 Weeks</span>
       <span class="hero-pill">3 Days / Week</span>
       <span class="hero-pill">&lt; 20 Min</span>
-      <span class="hero-pill">CrossFit PMI</span>
+      <span class="hero-pill goal" id="goal-pill"></span>
     </div>
   </div>
 </div>
 
-<nav class="prog-nav">
-  <a href="#" class="active" onclick="showPage('overview',this)">Overview</a>
-  <a href="#" onclick="showPage('week1',this)">Week 1</a>
-  <a href="#" onclick="showPage('week2',this)">Week 2</a>
-  <a href="#" onclick="showPage('week3',this)">Week 3</a>
-  <a href="#" onclick="showPage('week4',this)">Week 4</a>
-</nav>
+<div class="sticky-bar">
+  <div class="level-bar">
+    <div class="levels" role="group" aria-label="Your level" id="levels"></div>
+  </div>
+  <nav class="prog-nav" id="prog-nav">
+    <a href="#" data-page="overview">Overview</a>
+    <a href="#" data-page="week1">Week 1</a>
+    <a href="#" data-page="week2">Week 2</a>
+    <a href="#" data-page="week3">Week 3</a>
+    <a href="#" data-page="week4">Week 4</a>
+  </nav>
+</div>
 
 <!-- OVERVIEW -->
-<div id="overview" class="page active">
+<div id="overview" class="page">
   <div class="section-wrap">
+    <div class="ov-block">
+      <div class="ov-title">Choose Your Level</div>
+      <div class="placement" id="placement"></div>
+    </div>
     <div class="ov-block">
       <div class="ov-title">About This Programme</div>
       <div class="ov-body">A focused 4-week cycle to develop the core, lat, and hip flexor strength needed to achieve and improve toes to bar. The programme is short by design — under 20 minutes — so you can still attend classes without excessive fatigue.</div>
@@ -143,303 +217,262 @@
     </div>
     <div class="ov-block">
       <div class="ov-title">The Three Days</div>
-      <div class="ov-body"><strong style="color:var(--white)">Day 1</strong> focuses on lat engagement in the hollow position — the foundation of all kipping movements. <strong style="color:var(--white)">Day 2</strong> moves to the bar for strict pulling work. <strong style="color:var(--white)">Day 3</strong> is a superset of floor core exercises — V Up Passes, V Ups, and V Tucks — done straight through with no rest between movements.</div>
+      <div class="ov-body" id="three-days"></div>
+    </div>
+    <div class="ov-block">
+      <div class="ov-title">Logging Your Sets</div>
+      <div class="ov-body">Open the week you're on and fill in your reps (or seconds) for every set as you go. From Week 2, last week's numbers show faintly in each box so you know what to beat. <strong style="color:var(--white)">If you hit every set with good form, add 1 rep per set next week.</strong> Your log saves on this phone, so use the same phone each time.</div>
     </div>
     <div class="ov-block">
       <div class="ov-title">Key Notes</div>
       <div class="ov-body">No warm-up sets needed — go straight in. Engage your lats throughout, not just arms and shoulders. If you encounter toes to bar in a class WOD during this programme, do it — the volume is manageable. Roll and stretch before and after each session. Don't neglect your mobility.</div>
+      <button class="clear-btn" id="clear-btn" type="button">Clear my log</button>
     </div>
   </div>
 </div>
 
-<!-- WEEK 1 -->
-<div id="week1" class="page">
-  <div class="section-wrap">
-    <div class="week-header"><span class="week-label">Week 1</span><span class="week-divider"></span></div>
-
-    <div class="day-card open">
-      <div class="day-toggle" onclick="toggleDay(this)">
-        <div class="day-num">1</div>
-        <div class="day-info"><div class="day-sub">Week 1</div><div class="day-title">Day 1</div></div>
-        <span class="day-chevron">▾</span>
-      </div>
-      <div class="day-body">
-        <div class="exercise">
-          <div class="ex-header"><span class="ex-label">A</span><a class="ex-name" href="https://www.youtube.com/watch?v=SWOpzRpUNLI" target="_blank" rel="noopener">Banded Hollow Lat Pull Down</a></div>
-          <div class="ex-stats"><div class="stat"><div class="stat-val">4</div><div class="stat-label">Sets</div></div><div class="stat"><div class="stat-val">12</div><div class="stat-label">Reps</div></div></div>
-          <div class="ex-note">Build to a strong band but don't lose the hollow body shape.</div>
-        </div>
-        <div class="exercise">
-          <div class="ex-header"><span class="ex-label">B</span><a class="ex-name" href="https://www.youtube.com/watch?v=CwTuXfACGjs" target="_blank" rel="noopener">Kipping Knees to Elbow</a></div>
-          <div class="ex-stats"><div class="stat"><div class="stat-val">4</div><div class="stat-label">Sets</div></div><div class="stat"><div class="stat-val">12</div><div class="stat-label">Reps</div></div></div>
-        </div>
-      </div>
-    </div>
-
-    <div class="day-card">
-      <div class="day-toggle" onclick="toggleDay(this)">
-        <div class="day-num">2</div>
-        <div class="day-info"><div class="day-sub">Week 1</div><div class="day-title">Day 2</div></div>
-        <span class="day-chevron">▾</span>
-      </div>
-      <div class="day-body">
-        <div class="exercise">
-          <div class="ex-header"><span class="ex-label">A</span><a class="ex-name" href="https://www.youtube.com/watch?v=SWOpzRpUNLI" target="_blank" rel="noopener">Banded Hollow Hold Leg Raise</a></div>
-          <div class="ex-stats"><div class="stat"><div class="stat-val">3</div><div class="stat-label">Sets</div></div><div class="stat"><div class="stat-val">10</div><div class="stat-label">Reps</div></div></div>
-        </div>
-        <div class="exercise">
-          <div class="ex-header"><span class="ex-label">B</span><a class="ex-name" href="https://www.youtube.com/watch?v=_DUlB4YpZRw" target="_blank" rel="noopener">Strict Knees to Elbow</a></div>
-          <div class="ex-stats"><div class="stat"><div class="stat-val">3</div><div class="stat-label">Sets</div></div><div class="stat"><div class="stat-val">10</div><div class="stat-label">Reps</div></div></div>
-        </div>
-      </div>
-    </div>
-
-    <div class="day-card">
-      <div class="day-toggle" onclick="toggleDay(this)">
-        <div class="day-num">3</div>
-        <div class="day-info"><div class="day-sub">Week 1</div><div class="day-title">Day 3 — Superset</div></div>
-        <span class="day-chevron">▾</span>
-      </div>
-      <div class="day-body">
-        <div class="exercise">
-          <div class="ex-header"><span class="ex-label">A</span><a class="ex-name" href="https://www.youtube.com/watch?v=UgMzp_ozaPI" target="_blank" rel="noopener">V Up Passes</a><span class="ex-badge">Superset</span></div>
-          <div class="ex-stats"><div class="stat"><div class="stat-val">3</div><div class="stat-label">Sets</div></div><div class="stat"><div class="stat-val">10</div><div class="stat-label">Reps</div></div></div>
-          <div class="superset-label">Straight into ↓</div>
-        </div>
-        <div class="exercise">
-          <div class="ex-header"><span class="ex-label">B</span><a class="ex-name" href="https://www.youtube.com/watch?v=7UVgs18Y1P4" target="_blank" rel="noopener">V Ups</a><span class="ex-badge">Superset</span></div>
-          <div class="ex-stats"><div class="stat"><div class="stat-val">3</div><div class="stat-label">Sets</div></div><div class="stat"><div class="stat-val">10</div><div class="stat-label">Reps</div></div></div>
-          <div class="superset-label">Straight into ↓</div>
-        </div>
-        <div class="exercise">
-          <div class="ex-header"><span class="ex-label">C</span><a class="ex-name" href="https://www.youtube.com/watch?v=xK1qivDCvp4" target="_blank" rel="noopener">V Tucks</a><span class="ex-badge">Superset</span></div>
-          <div class="ex-stats"><div class="stat"><div class="stat-val">3</div><div class="stat-label">Sets</div></div><div class="stat"><div class="stat-val">10</div><div class="stat-label">Reps</div></div></div>
-          <div class="ex-note">A→B→C with no rest between movements. Rest between rounds.</div>
-        </div>
-      </div>
-    </div>
-  </div>
-</div>
-
-<!-- WEEKS 2, 3, 4 — same programme, repeat the pattern -->
-<div id="week2" class="page">
-  <div class="section-wrap">
-    <div class="week-header"><span class="week-label">Week 2</span><span class="week-divider"></span></div>
-
-    <div class="day-card open">
-      <div class="day-toggle" onclick="toggleDay(this)">
-        <div class="day-num">1</div>
-        <div class="day-info"><div class="day-sub">Week 2</div><div class="day-title">Day 1</div></div>
-        <span class="day-chevron">▾</span>
-      </div>
-      <div class="day-body">
-        <div class="exercise">
-          <div class="ex-header"><span class="ex-label">A</span><a class="ex-name" href="https://www.youtube.com/watch?v=SWOpzRpUNLI" target="_blank" rel="noopener">Banded Hollow Lat Pull Down</a></div>
-          <div class="ex-stats"><div class="stat"><div class="stat-val">4</div><div class="stat-label">Sets</div></div><div class="stat"><div class="stat-val">12</div><div class="stat-label">Reps</div></div></div>
-          <div class="ex-note">Try to progress to a stronger band compared to Week 1 while keeping the hollow body shape.</div>
-        </div>
-        <div class="exercise">
-          <div class="ex-header"><span class="ex-label">B</span><a class="ex-name" href="https://www.youtube.com/watch?v=CwTuXfACGjs" target="_blank" rel="noopener">Kipping Knees to Elbow</a></div>
-          <div class="ex-stats"><div class="stat"><div class="stat-val">4</div><div class="stat-label">Sets</div></div><div class="stat"><div class="stat-val">12</div><div class="stat-label">Reps</div></div></div>
-        </div>
-      </div>
-    </div>
-
-    <div class="day-card">
-      <div class="day-toggle" onclick="toggleDay(this)">
-        <div class="day-num">2</div>
-        <div class="day-info"><div class="day-sub">Week 2</div><div class="day-title">Day 2</div></div>
-        <span class="day-chevron">▾</span>
-      </div>
-      <div class="day-body">
-        <div class="exercise">
-          <div class="ex-header"><span class="ex-label">A</span><a class="ex-name" href="https://www.youtube.com/watch?v=SWOpzRpUNLI" target="_blank" rel="noopener">Banded Hollow Hold Leg Raise</a></div>
-          <div class="ex-stats"><div class="stat"><div class="stat-val">3</div><div class="stat-label">Sets</div></div><div class="stat"><div class="stat-val">10</div><div class="stat-label">Reps</div></div></div>
-        </div>
-        <div class="exercise">
-          <div class="ex-header"><span class="ex-label">B</span><a class="ex-name" href="https://www.youtube.com/watch?v=_DUlB4YpZRw" target="_blank" rel="noopener">Strict Knees to Elbow</a></div>
-          <div class="ex-stats"><div class="stat"><div class="stat-val">3</div><div class="stat-label">Sets</div></div><div class="stat"><div class="stat-val">10</div><div class="stat-label">Reps</div></div></div>
-        </div>
-      </div>
-    </div>
-
-    <div class="day-card">
-      <div class="day-toggle" onclick="toggleDay(this)">
-        <div class="day-num">3</div>
-        <div class="day-info"><div class="day-sub">Week 2</div><div class="day-title">Day 3 — Superset</div></div>
-        <span class="day-chevron">▾</span>
-      </div>
-      <div class="day-body">
-        <div class="exercise">
-          <div class="ex-header"><span class="ex-label">A</span><a class="ex-name" href="https://www.youtube.com/watch?v=UgMzp_ozaPI" target="_blank" rel="noopener">V Up Passes</a><span class="ex-badge">Superset</span></div>
-          <div class="ex-stats"><div class="stat"><div class="stat-val">3</div><div class="stat-label">Sets</div></div><div class="stat"><div class="stat-val">10</div><div class="stat-label">Reps</div></div></div>
-          <div class="superset-label">Straight into ↓</div>
-        </div>
-        <div class="exercise">
-          <div class="ex-header"><span class="ex-label">B</span><a class="ex-name" href="https://www.youtube.com/watch?v=7UVgs18Y1P4" target="_blank" rel="noopener">V Ups</a><span class="ex-badge">Superset</span></div>
-          <div class="ex-stats"><div class="stat"><div class="stat-val">3</div><div class="stat-label">Sets</div></div><div class="stat"><div class="stat-val">10</div><div class="stat-label">Reps</div></div></div>
-          <div class="superset-label">Straight into ↓</div>
-        </div>
-        <div class="exercise">
-          <div class="ex-header"><span class="ex-label">C</span><a class="ex-name" href="https://www.youtube.com/watch?v=xK1qivDCvp4" target="_blank" rel="noopener">V Tucks</a><span class="ex-badge">Superset</span></div>
-          <div class="ex-stats"><div class="stat"><div class="stat-val">3</div><div class="stat-label">Sets</div></div><div class="stat"><div class="stat-val">10</div><div class="stat-label">Reps</div></div></div>
-          <div class="ex-note">A→B→C straight through. Rest between rounds.</div>
-        </div>
-      </div>
-    </div>
-  </div>
-</div>
-
-<div id="week3" class="page">
-  <div class="section-wrap">
-    <div class="week-header"><span class="week-label">Week 3</span><span class="week-divider"></span></div>
-
-    <div class="day-card open">
-      <div class="day-toggle" onclick="toggleDay(this)">
-        <div class="day-num">1</div>
-        <div class="day-info"><div class="day-sub">Week 3</div><div class="day-title">Day 1</div></div>
-        <span class="day-chevron">▾</span>
-      </div>
-      <div class="day-body">
-        <div class="exercise">
-          <div class="ex-header"><span class="ex-label">A</span><a class="ex-name" href="https://www.youtube.com/watch?v=SWOpzRpUNLI" target="_blank" rel="noopener">Banded Hollow Lat Pull Down</a></div>
-          <div class="ex-stats"><div class="stat"><div class="stat-val">4</div><div class="stat-label">Sets</div></div><div class="stat"><div class="stat-val">12</div><div class="stat-label">Reps</div></div></div>
-          <div class="ex-note">Continue pushing band strength. Prioritise position over resistance.</div>
-        </div>
-        <div class="exercise">
-          <div class="ex-header"><span class="ex-label">B</span><a class="ex-name" href="https://www.youtube.com/watch?v=CwTuXfACGjs" target="_blank" rel="noopener">Kipping Knees to Elbow</a></div>
-          <div class="ex-stats"><div class="stat"><div class="stat-val">4</div><div class="stat-label">Sets</div></div><div class="stat"><div class="stat-val">12</div><div class="stat-label">Reps</div></div></div>
-        </div>
-      </div>
-    </div>
-
-    <div class="day-card">
-      <div class="day-toggle" onclick="toggleDay(this)">
-        <div class="day-num">2</div>
-        <div class="day-info"><div class="day-sub">Week 3</div><div class="day-title">Day 2</div></div>
-        <span class="day-chevron">▾</span>
-      </div>
-      <div class="day-body">
-        <div class="exercise">
-          <div class="ex-header"><span class="ex-label">A</span><a class="ex-name" href="https://www.youtube.com/watch?v=SWOpzRpUNLI" target="_blank" rel="noopener">Banded Hollow Hold Leg Raise</a></div>
-          <div class="ex-stats"><div class="stat"><div class="stat-val">3</div><div class="stat-label">Sets</div></div><div class="stat"><div class="stat-val">10</div><div class="stat-label">Reps</div></div></div>
-        </div>
-        <div class="exercise">
-          <div class="ex-header"><span class="ex-label">B</span><a class="ex-name" href="https://www.youtube.com/watch?v=_DUlB4YpZRw" target="_blank" rel="noopener">Strict Knees to Elbow</a></div>
-          <div class="ex-stats"><div class="stat"><div class="stat-val">3</div><div class="stat-label">Sets</div></div><div class="stat"><div class="stat-val">10</div><div class="stat-label">Reps</div></div></div>
-        </div>
-      </div>
-    </div>
-
-    <div class="day-card">
-      <div class="day-toggle" onclick="toggleDay(this)">
-        <div class="day-num">3</div>
-        <div class="day-info"><div class="day-sub">Week 3</div><div class="day-title">Day 3 — Superset</div></div>
-        <span class="day-chevron">▾</span>
-      </div>
-      <div class="day-body">
-        <div class="exercise">
-          <div class="ex-header"><span class="ex-label">A</span><a class="ex-name" href="https://www.youtube.com/watch?v=UgMzp_ozaPI" target="_blank" rel="noopener">V Up Passes</a><span class="ex-badge">Superset</span></div>
-          <div class="ex-stats"><div class="stat"><div class="stat-val">3</div><div class="stat-label">Sets</div></div><div class="stat"><div class="stat-val">10</div><div class="stat-label">Reps</div></div></div>
-          <div class="superset-label">Straight into ↓</div>
-        </div>
-        <div class="exercise">
-          <div class="ex-header"><span class="ex-label">B</span><a class="ex-name" href="https://www.youtube.com/watch?v=7UVgs18Y1P4" target="_blank" rel="noopener">V Ups</a><span class="ex-badge">Superset</span></div>
-          <div class="ex-stats"><div class="stat"><div class="stat-val">3</div><div class="stat-label">Sets</div></div><div class="stat"><div class="stat-val">10</div><div class="stat-label">Reps</div></div></div>
-          <div class="superset-label">Straight into ↓</div>
-        </div>
-        <div class="exercise">
-          <div class="ex-header"><span class="ex-label">C</span><a class="ex-name" href="https://www.youtube.com/watch?v=xK1qivDCvp4" target="_blank" rel="noopener">V Tucks</a><span class="ex-badge">Superset</span></div>
-          <div class="ex-stats"><div class="stat"><div class="stat-val">3</div><div class="stat-label">Sets</div></div><div class="stat"><div class="stat-val">10</div><div class="stat-label">Reps</div></div></div>
-          <div class="ex-note">A→B→C straight through. Rest between rounds.</div>
-        </div>
-      </div>
-    </div>
-  </div>
-</div>
-
-<div id="week4" class="page">
-  <div class="section-wrap">
-    <div class="week-header"><span class="week-label">Week 4</span><span class="week-divider"></span></div>
-
-    <div class="day-card open">
-      <div class="day-toggle" onclick="toggleDay(this)">
-        <div class="day-num">1</div>
-        <div class="day-info"><div class="day-sub">Week 4</div><div class="day-title">Day 1</div></div>
-        <span class="day-chevron">▾</span>
-      </div>
-      <div class="day-body">
-        <div class="exercise">
-          <div class="ex-header"><span class="ex-label">A</span><a class="ex-name" href="https://www.youtube.com/watch?v=SWOpzRpUNLI" target="_blank" rel="noopener">Banded Hollow Lat Pull Down</a></div>
-          <div class="ex-stats"><div class="stat"><div class="stat-val">4</div><div class="stat-label">Sets</div></div><div class="stat"><div class="stat-val">12</div><div class="stat-label">Reps</div></div></div>
-          <div class="ex-note">Final week — push the band strength as far as you can while maintaining the hollow position.</div>
-        </div>
-        <div class="exercise">
-          <div class="ex-header"><span class="ex-label">B</span><a class="ex-name" href="https://www.youtube.com/watch?v=CwTuXfACGjs" target="_blank" rel="noopener">Kipping Knees to Elbow</a></div>
-          <div class="ex-stats"><div class="stat"><div class="stat-val">4</div><div class="stat-label">Sets</div></div><div class="stat"><div class="stat-val">12</div><div class="stat-label">Reps</div></div></div>
-        </div>
-      </div>
-    </div>
-
-    <div class="day-card">
-      <div class="day-toggle" onclick="toggleDay(this)">
-        <div class="day-num">2</div>
-        <div class="day-info"><div class="day-sub">Week 4</div><div class="day-title">Day 2</div></div>
-        <span class="day-chevron">▾</span>
-      </div>
-      <div class="day-body">
-        <div class="exercise">
-          <div class="ex-header"><span class="ex-label">A</span><a class="ex-name" href="https://www.youtube.com/watch?v=SWOpzRpUNLI" target="_blank" rel="noopener">Banded Hollow Hold Leg Raise</a></div>
-          <div class="ex-stats"><div class="stat"><div class="stat-val">3</div><div class="stat-label">Sets</div></div><div class="stat"><div class="stat-val">10</div><div class="stat-label">Reps</div></div></div>
-        </div>
-        <div class="exercise">
-          <div class="ex-header"><span class="ex-label">B</span><a class="ex-name" href="https://www.youtube.com/watch?v=_DUlB4YpZRw" target="_blank" rel="noopener">Strict Knees to Elbow</a></div>
-          <div class="ex-stats"><div class="stat"><div class="stat-val">3</div><div class="stat-label">Sets</div></div><div class="stat"><div class="stat-val">10</div><div class="stat-label">Reps</div></div></div>
-        </div>
-      </div>
-    </div>
-
-    <div class="day-card">
-      <div class="day-toggle" onclick="toggleDay(this)">
-        <div class="day-num">3</div>
-        <div class="day-info"><div class="day-sub">Week 4</div><div class="day-title">Day 3 — Superset</div></div>
-        <span class="day-chevron">▾</span>
-      </div>
-      <div class="day-body">
-        <div class="exercise">
-          <div class="ex-header"><span class="ex-label">A</span><a class="ex-name" href="https://www.youtube.com/watch?v=UgMzp_ozaPI" target="_blank" rel="noopener">V Up Passes</a><span class="ex-badge">Superset</span></div>
-          <div class="ex-stats"><div class="stat"><div class="stat-val">3</div><div class="stat-label">Sets</div></div><div class="stat"><div class="stat-val">10</div><div class="stat-label">Reps</div></div></div>
-          <div class="superset-label">Straight into ↓</div>
-        </div>
-        <div class="exercise">
-          <div class="ex-header"><span class="ex-label">B</span><a class="ex-name" href="https://www.youtube.com/watch?v=7UVgs18Y1P4" target="_blank" rel="noopener">V Ups</a><span class="ex-badge">Superset</span></div>
-          <div class="ex-stats"><div class="stat"><div class="stat-val">3</div><div class="stat-label">Sets</div></div><div class="stat"><div class="stat-val">10</div><div class="stat-label">Reps</div></div></div>
-          <div class="superset-label">Straight into ↓</div>
-        </div>
-        <div class="exercise">
-          <div class="ex-header"><span class="ex-label">C</span><a class="ex-name" href="https://www.youtube.com/watch?v=xK1qivDCvp4" target="_blank" rel="noopener">V Tucks</a><span class="ex-badge">Superset</span></div>
-          <div class="ex-stats"><div class="stat"><div class="stat-val">3</div><div class="stat-label">Sets</div></div><div class="stat"><div class="stat-val">10</div><div class="stat-label">Reps</div></div></div>
-          <div class="ex-note">Final session. A→B→C straight through. You've done 4 weeks of work — test your toes to bar!</div>
-        </div>
-      </div>
-    </div>
-  </div>
-</div>
+<div id="weeks"></div>
 
 <footer>
-  <a href="mailto:crossfitpmi@gmail.com">crossfitpmi@gmail.com</a> &nbsp;·&nbsp; <a href="http://www.crossfitpmi.com">crossfitpmi.com</a>
+  <a href="mailto:info@crossfitpmi.com">info@crossfitpmi.com</a> &nbsp;·&nbsp; <a href="http://www.crossfitpmi.com">crossfitpmi.com</a>
 </footer>
 
 <script>
-  function showPage(id, el) {
-    event.preventDefault();
-    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
-    document.querySelectorAll('.prog-nav a').forEach(a => a.classList.remove('active'));
-    document.getElementById(id).classList.add('active');
-    el.classList.add('active');
-    window.scrollTo(0,0);
+/* ═════════════════════════════════════════════════════════════
+   PROGRAMME DATA — edit sessions here.
+   Each movement has a version per level:
+     name  – movement name
+     sets  – number of sets (also how many log boxes show)
+     reps  – what shows under REPS (number, "Max", etc.)
+     unit  – what they log: "reps" or "sec"
+     note  – coaching cue (optional). Can be one line for every week,
+             or different lines per week: { 1: '...', 2: '...', 3: '...', 4: '...' }
+     video – YouTube link (optional; name is underlined when there is one)
+   ═════════════════════════════════════════════════════════════ */
+const LEVELS = [
+  { id: 'beginner', name: 'Beginner', bars: 1,
+    goal: 'First Toes to Bar',
+    who: 'Working on knees to elbow — no toes to bar yet.',
+    desc: 'A <strong>4-week</strong> programme to build the strength, coordination, and lat engagement needed for <strong>your first toes to bar</strong>. Three sessions per week — under 20 minutes each. Tap any underlined movement for a video demo.',
+    days: '<strong style="color:var(--white)">Day 1</strong> focuses on lat engagement in the hollow position — the foundation of all kipping movements. <strong style="color:var(--white)">Day 2</strong> moves to the bar for strict pulling work. <strong style="color:var(--white)">Day 3</strong> is a superset of floor core exercises — V Up Passes, V Ups, and V Tucks — done straight through with no rest between movements.',
+    finalNote: "Final session. A→B→C straight through. You've done 4 weeks of work — test your toes to bar!" },
+  { id: 'intermediate', name: 'Intermediate', bars: 2,
+    goal: 'Linking Reps',
+    who: 'You can get the odd toes to bar but can’t link them yet.',
+    desc: 'A <strong>4-week</strong> programme to go from single reps to <strong>linked toes to bar</strong> — a better kip swing, more strength and touch-and-go reps. Three sessions per week — under 20 minutes each. Tap any underlined movement for a video demo.',
+    days: '<strong style="color:var(--white)">Day 1</strong> builds your kip swing and clean single reps. <strong style="color:var(--white)">Day 2</strong> is strict strength on the bar, then linking reps touch-and-go. <strong style="color:var(--white)">Day 3</strong> is a floor core superset — V Up Passes, V Ups, and Hollow Rocks — done straight through with no rest between movements.',
+    finalNote: 'Final session. A→B→C straight through. Rest a couple of days, then test your best unbroken set of toes to bar!' },
+  { id: 'rx', name: 'RX', bars: 3,
+    goal: 'Toes to Bar Mastery',
+    who: 'You can link 5+ toes to bar and want bigger sets.',
+    desc: 'A <strong>4-week</strong> programme for <strong>toes to bar mastery</strong> — strict strength, big unbroken sets and a midline that holds up late in a WOD. Three sessions per week — under 20 minutes each. Tap any underlined movement for a video demo.',
+    days: '<strong style="color:var(--white)">Day 1</strong> is strict toes to bar then unbroken sets. <strong style="color:var(--white)">Day 2</strong> is max unbroken sets and a hanging L-sit for compression strength. <strong style="color:var(--white)">Day 3</strong> is a floor core superset — V Up Passes, V Ups, and Hollow Hold — done straight through with no rest between movements.',
+    finalNote: 'Final session. A→B→C straight through. Rest a couple of days, then test max unbroken toes to bar and compare it to Week 2!' }
+];
+
+const SUPERSET_NOTE = 'A→B→C straight through. Rest between rounds.';
+
+const DAYS = [
+  { title: 'Day 1', moves: [
+    { beginner: { name: 'Banded Hollow Lat Pull Down', sets: 4, reps: 12, unit: 'reps', video: 'https://www.youtube.com/watch?v=SWOpzRpUNLI',
+                  note: { 1: "Build to a strong band but don't lose the hollow body shape.",
+                          2: 'Try to progress to a stronger band compared to Week 1 while keeping the hollow body shape.',
+                          3: 'Continue pushing band strength. Prioritise position over resistance.',
+                          4: 'Final week — push the band strength as far as you can while maintaining the hollow position.' } },
+      intermediate: { name: 'Kip Swing', sets: 4, reps: 10, unit: 'reps', video: 'https://www.youtube.com/watch?v=18pVtOJ2RxI',
+                  note: 'Push the bar away to open up, pull it down to close into the hollow. Arms stay straight.' },
+      rx:       { name: 'Strict Toes to Bar', sets: 4, reps: 4, unit: 'reps',
+                  note: 'No kip. Squeeze the lats and lift straight legs to the bar. Lower under control.' } },
+    { beginner: { name: 'Kipping Knees to Elbow', sets: 4, reps: 12, unit: 'reps', video: 'https://www.youtube.com/watch?v=CwTuXfACGjs' },
+      intermediate: { name: 'Toes to Bar Singles', sets: 5, reps: 3, unit: 'reps',
+                  note: 'One clean rep, control the swing, then go again. Feet touch the bar between your hands.' },
+      rx:       { name: 'Unbroken Toes to Bar', sets: 5, reps: 8, unit: 'reps',
+                  note: 'Rest 60–90s between sets. If a set breaks, finish the reps and log where it broke in your notes.' } }
+  ] },
+  { title: 'Day 2', moves: [
+    { beginner: { name: 'Banded Hollow Hold Leg Raise', sets: 3, reps: 10, unit: 'reps', video: 'https://www.youtube.com/watch?v=SWOpzRpUNLI' },
+      intermediate: { name: 'Strict Hanging Leg Raise', sets: 3, reps: 8, unit: 'reps',
+                  note: 'Legs as straight as you can, lift to at least hip height, lower slowly. No swing.' },
+      rx:       { name: 'Max Unbroken Toes to Bar', sets: 3, reps: 'Max', unit: 'reps',
+                  note: 'Rest 2–3 minutes between sets. Stop the set when the reps get sloppy.' } },
+    { beginner: { name: 'Strict Knees to Elbow', sets: 3, reps: 10, unit: 'reps', video: 'https://www.youtube.com/watch?v=_DUlB4YpZRw' },
+      intermediate: { name: 'Toes to Bar Touch-and-Go', sets: 4, reps: 4, unit: 'reps',
+                  note: 'Link the reps. Push away from the bar as your feet come down to set up the next one.' },
+      rx:       { name: 'Hanging L-Sit Hold', sets: 4, reps: '20s', unit: 'sec',
+                  note: 'Straight legs at hip height, shoulders pulled down away from your ears.' } }
+  ] },
+  { title: 'Day 3 — Superset', superset: true, moves: [
+    { beginner: { name: 'V Up Passes', sets: 3, reps: 10, unit: 'reps', video: 'https://www.youtube.com/watch?v=UgMzp_ozaPI' },
+      intermediate: { name: 'V Up Passes', sets: 3, reps: 12, unit: 'reps', video: 'https://www.youtube.com/watch?v=UgMzp_ozaPI' },
+      rx:       { name: 'V Up Passes', sets: 3, reps: 15, unit: 'reps', video: 'https://www.youtube.com/watch?v=UgMzp_ozaPI' } },
+    { beginner: { name: 'V Ups', sets: 3, reps: 10, unit: 'reps', video: 'https://www.youtube.com/watch?v=7UVgs18Y1P4' },
+      intermediate: { name: 'V Ups', sets: 3, reps: 12, unit: 'reps', video: 'https://www.youtube.com/watch?v=7UVgs18Y1P4' },
+      rx:       { name: 'V Ups', sets: 3, reps: 15, unit: 'reps', video: 'https://www.youtube.com/watch?v=7UVgs18Y1P4' } },
+    { beginner: { name: 'V Tucks', sets: 3, reps: 10, unit: 'reps', video: 'https://www.youtube.com/watch?v=xK1qivDCvp4',
+                  note: { 1: 'A→B→C with no rest between movements. Rest between rounds.' } },
+      intermediate: { name: 'Hollow Rocks', sets: 3, reps: 15, unit: 'reps' },
+      rx:       { name: 'Hollow Hold', sets: 3, reps: '30s', unit: 'sec' } }
+  ] }
+];
+
+/* ═══ STATE (saved on this phone) ═══ */
+const STORE_KEY = 'pmi-t2b-log-v1';
+const store = {
+  get(k, d) { try { const v = localStorage.getItem(k); return v === null ? d : JSON.parse(v); } catch (e) { return d; } },
+  set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+};
+let state = store.get(STORE_KEY, { level: 'beginner', page: 'overview', log: {}, open: {} });
+if (!LEVELS.some(l => l.id === state.level)) state.level = 'beginner';
+if (!['overview','week1','week2','week3','week4'].includes(state.page)) state.page = 'overview';
+if (!state.log || typeof state.log !== 'object') state.log = {};
+if (!state.open || typeof state.open !== 'object') state.open = {};
+const save = () => store.set(STORE_KEY, state);
+
+const LETTERS = 'ABCDEFGH';
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;' }[c]));
+const bars = n => `<span class="bars" aria-hidden="true">${[1,2,3].map(i => `<i class="${i <= n ? 'on' : ''}"></i>`).join('')}</span>`;
+const key = (w, d, m, s) => `${state.level}|w${w}|d${d}|m${m}|${s}`;
+const level = () => LEVELS.find(l => l.id === state.level);
+
+function noteFor(p, w, isLastOfSuperset) {
+  if (p.note && typeof p.note === 'object') {
+    if (p.note[w]) return p.note[w];
+  } else if (p.note) return p.note;
+  if (isLastOfSuperset) return w === 4 ? level().finalNote : SUPERSET_NOTE;
+  return '';
+}
+
+function renderTop() {
+  const L = level();
+  document.getElementById('levels').innerHTML = LEVELS.map(l =>
+    `<button class="lvl" id="lvl-${l.id}" type="button" data-l="${l.id}" aria-pressed="${l.id === state.level}">${bars(l.bars)}${l.name}</button>`).join('');
+  document.getElementById('hero-desc').innerHTML = L.desc;
+  document.getElementById('goal-pill').textContent = L.goal;
+  document.getElementById('three-days').innerHTML = L.days;
+  document.getElementById('placement').innerHTML = LEVELS.map(l =>
+    `<button class="place${l.id === state.level ? ' current' : ''}" id="place-${l.id}" type="button" data-l="${l.id}"><b>${bars(l.bars)}${l.name}</b><span>${l.who} <em>Goal: ${l.goal.toLowerCase()}.</em></span></button>`).join('');
+}
+
+function renderWeeks() {
+  let html = '';
+  for (let w = 1; w <= 4; w++) {
+    html += `<div id="week${w}" class="page"><div class="section-wrap">
+      <div class="week-header"><span class="week-label">Week ${w} · ${esc(level().name)}</span><span class="week-divider"></span></div>`;
+    DAYS.forEach((day, d) => {
+      const openKey = `w${w}d${d}`;
+      const isOpen = state.open[openKey] ?? (d === 0);
+      html += `<div class="day-card${isOpen ? ' open' : ''}" data-open="${openKey}">
+        <button class="day-toggle" type="button" aria-expanded="${isOpen}">
+          <div class="day-num">${d + 1}</div>
+          <div class="day-info"><div class="day-sub">Week ${w}</div><div class="day-title">${esc(day.title)}</div></div>
+          <span class="day-count" id="count-${w}-${d}"></span>
+          <span class="day-chevron">▾</span>
+        </button>
+        <div class="day-body">`;
+      day.moves.forEach((mv, m) => {
+        const p = mv[state.level];
+        const last = m === day.moves.length - 1;
+        const note = noteFor(p, w, day.superset && last);
+        const name = p.video
+          ? `<a class="ex-name" href="${esc(p.video)}" target="_blank" rel="noopener">${esc(p.name)}</a>`
+          : `<span class="ex-name">${esc(p.name)}</span>`;
+        let boxes = '';
+        for (let s = 0; s < p.sets; s++) {
+          const v = state.log[key(w, d, m, s)] ?? '';
+          const prev = w > 1 ? (state.log[key(w - 1, d, m, s)] ?? '') : '';
+          boxes += `<div class="set"><label for="in-${w}-${d}-${m}-${s}">${day.superset ? 'Rnd' : 'Set'} ${s + 1}</label>
+            <input id="in-${w}-${d}-${m}-${s}" inputmode="numeric" maxlength="3" autocomplete="off"
+              data-key="${key(w, d, m, s)}" data-count="${w}-${d}" value="${esc(v)}" placeholder="${esc(prev || '–')}"
+              class="${v !== '' ? 'filled' : ''}" aria-label="${day.superset ? 'Round' : 'Set'} ${s + 1} ${p.unit === 'sec' ? 'seconds' : 'reps'}"></div>`;
+        }
+        const others = LEVELS.filter(l => l.id !== state.level).map(l => {
+          const o = mv[l.id];
+          return `<div class="alt"><span class="alt-lvl">${l.name}</span><span class="alt-what">${esc(o.name)} <span>${o.sets} × ${esc(o.reps)}</span></span></div>`;
+        }).join('');
+        html += `<div class="exercise">
+          <div class="ex-header"><span class="ex-label">${LETTERS[m]}</span>${name}${day.superset ? '<span class="ex-badge">Superset</span>' : ''}</div>
+          <div class="ex-stats"><div class="stat"><div class="stat-val">${p.sets}</div><div class="stat-label">${day.superset ? 'Rounds' : 'Sets'}</div></div><div class="stat"><div class="stat-val">${esc(p.reps)}</div><div class="stat-label">${p.unit === 'sec' ? 'Hold' : 'Reps'}</div></div></div>
+          <div class="ex-log">
+            <div class="log-head"><span class="log-key">Log · ${p.unit === 'sec' ? 'Seconds' : 'Reps'}</span>${w > 1 ? '<span class="log-hint">Faint = last week</span>' : ''}</div>
+            <div class="set-row">${boxes}</div>
+          </div>
+          ${note ? `<div class="ex-note">${esc(note)}</div>` : ''}
+          <details class="others"><summary>Other levels</summary>${others}</details>
+          ${day.superset && !last ? '<div class="superset-label">Straight into ↓</div>' : ''}
+        </div>`;
+      });
+      html += `<textarea class="day-notes" id="notes-${w}-${d}" data-key="${key(w, d, 'x', 'note')}" placeholder="Session notes — how it felt, what to change">${esc(state.log[key(w, d, 'x', 'note')] ?? '')}</textarea>
+        </div></div>`;
+    });
+    html += `</div></div>`;
   }
-  function toggleDay(h) { h.closest('.day-card').classList.toggle('open'); }
+  document.getElementById('weeks').innerHTML = html;
+  for (let w = 1; w <= 4; w++) DAYS.forEach((_, d) => updateCount(w, d));
+}
+
+function updateCount(w, d) {
+  const ins = [...document.querySelectorAll(`input[data-count="${w}-${d}"]`)];
+  const done = ins.filter(i => i.value.trim() !== '').length;
+  const el = document.getElementById(`count-${w}-${d}`);
+  if (!el) return;
+  el.textContent = done === ins.length ? `✓ ${done}/${ins.length}` : `${done}/${ins.length}`;
+  el.classList.toggle('done', done === ins.length);
+}
+
+function showPage(id) {
+  state.page = id; save();
+  document.querySelectorAll('.page').forEach(p => p.classList.toggle('active', p.id === id));
+  document.querySelectorAll('.prog-nav a').forEach(a => a.classList.toggle('active', a.dataset.page === id));
+}
+
+function render() { renderTop(); renderWeeks(); showPage(state.page); }
+
+/* ═══ EVENTS ═══ */
+function setLevel(l) { state.level = l; save(); render(); }
+document.getElementById('levels').addEventListener('click', e => {
+  const b = e.target.closest('.lvl'); if (b) setLevel(b.dataset.l);
+});
+document.getElementById('placement').addEventListener('click', e => {
+  const b = e.target.closest('.place'); if (b) setLevel(b.dataset.l);
+});
+document.getElementById('prog-nav').addEventListener('click', e => {
+  const a = e.target.closest('a[data-page]'); if (!a) return;
+  e.preventDefault(); showPage(a.dataset.page); window.scrollTo(0, 0);
+});
+document.getElementById('weeks').addEventListener('click', e => {
+  const t = e.target.closest('.day-toggle'); if (!t) return;
+  const card = t.closest('.day-card');
+  const open = card.classList.toggle('open');
+  t.setAttribute('aria-expanded', String(open));
+  state.open[card.dataset.open] = open; save();
+});
+document.getElementById('weeks').addEventListener('input', e => {
+  const t = e.target; if (!t.dataset.key) return;
+  if (t.tagName === 'INPUT') {
+    t.value = t.value.replace(/\D/g, '');
+    t.classList.toggle('filled', t.value !== '');
+  }
+  if (t.value.trim() === '') delete state.log[t.dataset.key];
+  else state.log[t.dataset.key] = t.value;
+  save();
+  if (t.dataset.count) { const [w, d] = t.dataset.count.split('-'); updateCount(+w, +d); }
+});
+const clearBtn = document.getElementById('clear-btn');
+let armTimer;
+clearBtn.addEventListener('click', () => {
+  if (!clearBtn.classList.contains('armed')) {
+    clearBtn.classList.add('armed');
+    clearBtn.textContent = 'Tap again to clear all weeks';
+    armTimer = setTimeout(() => { clearBtn.classList.remove('armed'); clearBtn.textContent = 'Clear my log'; }, 4000);
+    return;
+  }
+  clearTimeout(armTimer);
+  state.log = {}; save(); render();
+  clearBtn.classList.remove('armed'); clearBtn.textContent = 'Log cleared';
+  setTimeout(() => { clearBtn.textContent = 'Clear my log'; }, 2000);
+});
+
+render();
 </script>
 </body>
 </html>
